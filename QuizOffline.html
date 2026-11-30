@@ -50,7 +50,14 @@ button.wrong{background:var(--error); color:#fff}
 
   function renderQuestion(){
     if(current >= quizData.length){
-      quizEl.innerHTML = `<h2>Finito!</h2><p>Punteggio: ${score}/${quizData.length}</p>`;
+      quizEl.innerHTML = `<h2>Finito!</h2><p>Punteggio: ${score}/${quizData.length}</p>` +
+        `<button type="button" id="restart">Ricomincia</button>`;
+      document.getElementById('restart').addEventListener('click', ()=>{
+        current = 0;
+        score = 0;
+        scoreEl.textContent = '';
+        renderQuestion();
+      });
       return;
     }
     const data = quizData[current];
