@@ -191,7 +191,7 @@ footer a:hover{text-decoration:underline}
   let cities = loadCities();
   let pref = loadPref();
 
-  ui.unitPref.value = pref.unit || 'C';
+  ui.unitPref.value = pref.unit === 'F' ? 'F' : 'C';
 
   function loadCities(){
     // Saved data that cannot be read, or is not a list of snapshots, is ignored so the app still opens.
@@ -429,17 +429,25 @@ footer a:hover{text-decoration:underline}
   ui.q.addEventListener('input', render);
   ui.filterCond.addEventListener('change', render);
   ui.sort.addEventListener('change', render);
+  // A new snapshot is read in the selected unit, so the field has to say which one that is.
+  function showTempUnit(){
+    ui.temp.placeholder = `Temperature (°${ui.unitPref.value})`;
+  }
+
   ui.unitPref.addEventListener('change', ()=>{
     pref.unit = ui.unitPref.value;
+    showTempUnit();
     savePref();
     render();
   });
   ui.toggleUnit.addEventListener('click', ()=>{
     pref.unit = (pref.unit||'C') === 'C' ? 'F' : 'C';
     ui.unitPref.value = pref.unit;
+    showTempUnit();
     savePref(); render();
   });
 
+  showTempUnit();
   render();
 })();
 </script>
