@@ -195,25 +195,25 @@ footer a:hover { text-decoration: underline; }
 <main>
   <section class="controls" aria-label="Add artwork">
     <div class="row">
-      <input type="text" id="title" placeholder="Title" required>
-      <input type="text" id="author" placeholder="Author">
+      <input type="text" id="title" aria-label="Title" placeholder="Title" required>
+      <input type="text" id="author" aria-label="Author" placeholder="Author">
     </div>
     <div class="row">
-      <input type="number" id="year" placeholder="Year" min="0" max="9999">
-      <input type="text" id="category" placeholder="Category (e.g., Painting, Sculpture)">
+      <input type="number" id="year" aria-label="Year" placeholder="Year" min="0" max="9999">
+      <input type="text" id="category" aria-label="Category" placeholder="Category (e.g., Painting, Sculpture)">
     </div>
     <div class="row">
-      <input type="url" id="image" placeholder="Image URL (optional)">
+      <input type="url" id="image" aria-label="Image URL (optional)" placeholder="Image URL (optional)">
       <button id="addBtn" type="button">Add Artwork</button>
     </div>
   </section>
 
   <section class="toolbar" aria-label="Filter and sort">
-    <input type="search" id="q" placeholder="Search by title, author or category">
-    <select id="filterCat">
+    <input type="search" id="q" aria-label="Search artworks" placeholder="Search by title, author or category">
+    <select id="filterCat" aria-label="Filter by category">
       <option value="">All categories</option>
     </select>
-    <select id="sort">
+    <select id="sort" aria-label="Sort artworks">
       <option value="created_desc">Sort: Newest added</option>
       <option value="created_asc">Sort: Oldest added</option>
       <option value="title_asc">Sort: Title A→Z</option>

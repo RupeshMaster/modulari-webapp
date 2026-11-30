@@ -114,9 +114,9 @@ footer a:hover { text-decoration: underline; }
 </header>
 <main>
   <form id="entryForm">
-    <input type="text" id="location" placeholder="Location" required>
-    <input type="date" id="date" required>
-    <textarea id="notes" placeholder="Trip notes" rows="4" required></textarea>
+    <input type="text" id="location" aria-label="Location" placeholder="Location" required>
+    <input type="date" id="date" aria-label="Date" required>
+    <textarea id="notes" aria-label="Trip notes" placeholder="Trip notes" rows="4" required></textarea>
     <button type="submit">Add Entry</button>
   </form>
   <div class="entry-list" id="entryList"></div>

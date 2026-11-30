@@ -114,15 +114,15 @@ footer a:hover { text-decoration: underline; }
 </header>
 <main>
   <form id="bookForm">
-    <input type="text" id="title" placeholder="Book title" required>
-    <input type="text" id="author" placeholder="Author" required>
-    <select id="status" required>
+    <input type="text" id="title" aria-label="Book title" placeholder="Book title" required>
+    <input type="text" id="author" aria-label="Author" placeholder="Author" required>
+    <select id="status" aria-label="Status" required>
       <option value="">Select status</option>
       <option>To Read</option>
       <option>Reading</option>
       <option>Completed</option>
     </select>
-    <input type="number" id="rating" placeholder="Rating (1-5)">
+    <input type="number" id="rating" aria-label="Rating (1-5)" placeholder="Rating (1-5)">
     <button type="submit">Add Book</button>
   </form>
   <div class="entry-list" id="bookList"></div>

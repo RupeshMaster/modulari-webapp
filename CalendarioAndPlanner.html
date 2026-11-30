@@ -67,9 +67,9 @@ input,textarea{
   <div class="modal-content">
     <h2 id="modalTitle">Nuovo evento</h2>
     <form id="eventForm">
-      <input type="text" id="eventTitle" placeholder="Titolo" required>
-      <textarea id="eventDesc" placeholder="Descrizione"></textarea>
-      <input type="time" id="eventTime">
+      <input type="text" id="eventTitle" aria-label="Titolo" placeholder="Titolo" required>
+      <textarea id="eventDesc" aria-label="Descrizione" placeholder="Descrizione"></textarea>
+      <input type="time" id="eventTime" aria-label="Ora">
       <div style="margin-top:.5rem;display:flex;gap:.5rem;justify-content:space-between">
         <button type="submit">Salva</button>
         <button type="button" id="deleteEvent" style="background:#c0392b">Elimina</button>

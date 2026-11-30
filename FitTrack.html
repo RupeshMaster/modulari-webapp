@@ -114,16 +114,16 @@ footer a:hover { text-decoration: underline; }
 </header>
 <main>
   <form id="workoutForm">
-    <input type="date" id="date" required>
-    <select id="type" required>
+    <input type="date" id="date" aria-label="Date" required>
+    <select id="type" aria-label="Workout type" required>
       <option value="">Select workout type</option>
       <option>Cardio</option>
       <option>Strength</option>
       <option>Flexibility</option>
       <option>Other</option>
     </select>
-    <input type="number" id="duration" placeholder="Duration (minutes)" required>
-    <input type="text" id="notes" placeholder="Notes">
+    <input type="number" id="duration" aria-label="Duration (minutes)" placeholder="Duration (minutes)" required>
+    <input type="text" id="notes" aria-label="Notes" placeholder="Notes">
     <button type="submit">Add Workout</button>
   </form>
   <div class="entry-list" id="workoutList"></div>

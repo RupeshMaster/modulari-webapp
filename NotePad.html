@@ -103,21 +103,21 @@ footer a:hover{text-decoration:underline}
 <main>
   <section class="section controls" aria-label="Create note">
     <div class="row">
-      <input id="title" type="text" placeholder="Title" autocomplete="off">
-      <input id="tags" type="text" placeholder="Tags (comma separated)">
+      <input id="title" aria-label="Title" type="text" placeholder="Title" autocomplete="off">
+      <input id="tags" aria-label="Tags (comma separated)" type="text" placeholder="Tags (comma separated)">
     </div>
     <div class="row">
-      <textarea id="content" placeholder="Write your note..."></textarea>
+      <textarea id="content" aria-label="Note" placeholder="Write your note..."></textarea>
       <button id="addBtn" type="button" aria-label="Add note">Add Note</button>
     </div>
   </section>
 
   <section class="toolbar" aria-label="Filter and sort">
-    <input id="q" type="search" placeholder="Search title, content, or tag">
-    <select id="filterTag">
+    <input id="q" aria-label="Search notes" type="search" placeholder="Search title, content, or tag">
+    <select id="filterTag" aria-label="Filter by tag">
       <option value="">All tags</option>
     </select>
-    <select id="sort">
+    <select id="sort" aria-label="Sort notes">
       <option value="updated_desc">Sort: Recently updated</option>
       <option value="updated_asc">Sort: Oldest updated</option>
       <option value="title_asc">Sort: Title A→Z</option>
@@ -276,9 +276,9 @@ footer a:hover{text-decoration:underline}
     body.innerHTML = `
       <h3>Edit note</h3>
       <div class="row" style="display:grid;gap:.5rem">
-        <input id="e_title" type="text" value="${escapeHTML(n.title)}" />
-        <input id="e_tags" type="text" value="${escapeHTML((n.tags||[]).join(', '))}" />
-        <textarea id="e_content" class="editarea">${escapeHTML(n.content)}</textarea>
+        <input id="e_title" aria-label="Title" type="text" value="${escapeHTML(n.title)}" />
+        <input id="e_tags" aria-label="Tags (comma separated)" type="text" value="${escapeHTML((n.tags||[]).join(', '))}" />
+        <textarea id="e_content" aria-label="Note" class="editarea">${escapeHTML(n.content)}</textarea>
       </div>
       <div class="actions" style="margin-top:.6rem">
         <button data-act="save">Save</button>

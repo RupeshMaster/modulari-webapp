@@ -33,7 +33,7 @@ li.done{text-decoration:line-through; color:gray}
 <h1>To‑Do Minimal</h1>
 
 <form id="todoForm">
-  <input id="todoInput" type="text" placeholder="Aggiungi un compito..." required>
+  <input id="todoInput" aria-label="Nuovo compito" type="text" placeholder="Aggiungi un compito..." required>
   <button type="submit">Aggiungi</button>
 </form>
 
@@ -88,6 +88,7 @@ li.done{text-decoration:line-through; color:gray}
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = '✕';
+      btn.setAttribute('aria-label', 'Elimina');
       btn.addEventListener('click', ()=>remove(i));
       li.append(span, btn);
       return li;
