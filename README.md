@@ -26,7 +26,7 @@ Each app is self‑contained, lightweight, and easy to run locally by simply ope
 **Modulari WebApp** is designed for learners, tinkerers, and productivity enthusiasts who want quick‑loading, offline‑capable web tools without frameworks.  
 All applications follow a consistent standard:
 
-- English user interface and code. Three apps are still in Italian: `ToDoMinimal.html`, `QuizOffline.html` and `CalendarioAndPlanner.html`.
+- **100 % English** user interface and codebase.
 - Responsive layouts for desktop and mobile.
 - Semantic HTML, with a name on every form field for screen readers.
 - Inline CSS and JavaScript for portability.
@@ -53,11 +53,11 @@ All applications follow a consistent standard:
 
 | App | File | What it does |
 |-----|------|--------------|
-| **To‑Do Minimal** | [`ToDoMinimal.html`](ToDoMinimal.html) | The simplest to‑do list: add a task, tick it off, delete it. In Italian. |
+| **To‑Do Minimal** | [`ToDoMinimal.html`](ToDoMinimal.html) | The simplest to‑do list: add a task, tick it off, delete it. |
 | **QuickTasks** | [`QuickTasks.html`](QuickTasks.html) | A task list with Done, Undo and Delete for each task. |
 | **TaskBoard** | [`TaskBoard.html`](TaskBoard.html) | A three‑column board: To Do, Doing and Done, with tasks moved forward or back. |
 | **KanbanLite** | [`KandamLite.html`](KandamLite.html) | A drag‑and‑drop Kanban board with tags, priorities, due dates, search and JSON import and export. |
-| **Calendario & Planner** | [`CalendarioAndPlanner.html`](CalendarioAndPlanner.html) | A month calendar that holds timed events for each day. In Italian. |
+| **Calendar & Planner** | [`CalendarioAndPlanner.html`](CalendarioAndPlanner.html) | A month calendar that holds timed events for each day. |
 | **NotePad** | [`NotePad.html`](NotePad.html) | Notes with tags, search, pinning and sorting. |
 
 ### Money
@@ -93,7 +93,7 @@ All applications follow a consistent standard:
 | App | File | What it does |
 |-----|------|--------------|
 | **ShopLite** | [`ShopLite.html`](ShopLite.html) | A demo store: a catalog with search, filter and sort, and a cart. Nothing is really sold. |
-| **Quiz Offline** | [`QuizOffline.html`](QuizOffline.html) | A three‑question multiple‑choice quiz with a score. In Italian. |
+| **Quiz Offline** | [`QuizOffline.html`](QuizOffline.html) | A three‑question multiple‑choice quiz with a score. |
 | **EventSpot** | [`EventSpot.html`](EventSpot.html) | A landing page for an event, with a countdown and a schedule. |
 
 ---

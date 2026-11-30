@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,8 +33,8 @@ li.done{text-decoration:line-through; color:gray}
 <h1>To‑Do Minimal</h1>
 
 <form id="todoForm">
-  <input id="todoInput" aria-label="Nuovo compito" type="text" placeholder="Aggiungi un compito..." required>
-  <button type="submit">Aggiungi</button>
+  <input id="todoInput" aria-label="New task" type="text" placeholder="Add a task..." required>
+  <button type="submit">Add</button>
 </form>
 
 <ul id="todoList"></ul>
@@ -88,7 +88,7 @@ li.done{text-decoration:line-through; color:gray}
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = '✕';
-      btn.setAttribute('aria-label', 'Elimina');
+      btn.setAttribute('aria-label', 'Delete');
       btn.addEventListener('click', ()=>remove(i));
       li.append(span, btn);
       return li;

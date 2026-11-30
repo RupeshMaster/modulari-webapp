@@ -125,7 +125,7 @@ test.describe('CalendarioAndPlanner.html', () => {
 
       await page.locator('#calendar .day header', { hasText: /^20$/ }).click();
       await page.fill('#eventTitle', 'Fresh');
-      await page.getByRole('button', { name: 'Salva' }).click();
+      await page.getByRole('button', { name: 'Save' }).click();
       await expect(page.locator('#calendar .event')).toHaveText(['Fresh']);
       expect(await stored(page, KEY)).toEqual({ '2026-11-20': [{ title: 'Fresh', desc: '', time: '' }] });
       expect(errors).toEqual([]);
@@ -139,7 +139,7 @@ test.describe('CalendarioAndPlanner.html', () => {
     await page.locator('#calendar .day header', { hasText: /^20$/ }).click();
     await page.fill('#eventTitle', 'Second');
     await page.fill('#eventTime', '09:00');
-    await page.getByRole('button', { name: 'Salva' }).click();
+    await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.locator('#calendar .event')).toHaveText(['Keep', '09:00 Second']);
     expect(errors).toEqual([]);
   });

@@ -53,20 +53,20 @@ test('fields without a placeholder can be found by their name', async ({ page })
   await expect(page.locator('#workoutList .entry')).toContainText('2026-11-30 — Cardio');
 });
 
-test('CalendarioAndPlanner names the event fields in Italian', async ({ page }) => {
+test('CalendarioAndPlanner names the event fields', async ({ page }) => {
   await openApp(page, 'CalendarioAndPlanner.html');
   await page.locator('#calendar .day header').first().click();
-  await page.getByLabel('Titolo').fill('Dentista');
-  await page.getByLabel('Ora').fill('10:30');
-  await page.getByRole('button', { name: 'Salva' }).click();
-  await expect(page.locator('#calendar .event')).toHaveText(['10:30 Dentista']);
+  await page.getByLabel('Title').fill('Dentist');
+  await page.getByLabel('Time').fill('10:30');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('#calendar .event')).toHaveText(['10:30 Dentist']);
 });
 
 test('the delete button of a ToDoMinimal task has a name', async ({ page }) => {
   await openApp(page, 'ToDoMinimal.html');
-  await page.getByLabel('Nuovo compito').fill('comprare il latte');
-  await page.getByRole('button', { name: 'Aggiungi' }).click();
+  await page.getByLabel('New task').fill('buy milk');
+  await page.getByRole('button', { name: 'Add' }).click();
 
-  await page.getByRole('button', { name: 'Elimina' }).click();
+  await page.getByRole('button', { name: 'Delete' }).click();
   await expect(page.locator('#todoList li')).toHaveCount(0);
 });

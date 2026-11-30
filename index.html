@@ -13,12 +13,12 @@
 :root{
   --bg:#f9fafc; --panel:#fff; --text:#1d1f25; --muted:#6d727d;
   --brand:#2f7df6; --brand-dark:#1f63cc; --radius:12px; --shadow:0 6px 18px rgba(0,0,0,.08);
-  --border:#e6e8ef; --badge-bg:#eef3ff;
+  --border:#e6e8ef; --focus-ring:#eef3ff;
 }
 @media(prefers-color-scheme:dark){
   :root{
     --bg:#0e1016; --panel:#181b22; --text:#e6e9ef; --muted:#a5aab6;
-    --brand:#7fb0ff; --brand-dark:#a9c9ff; --border:#2a2f3a; --badge-bg:#222a3a;
+    --brand:#7fb0ff; --brand-dark:#a9c9ff; --border:#2a2f3a; --focus-ring:#222a3a;
   }
 }
 *{box-sizing:border-box}
@@ -54,14 +54,10 @@ section.group h2{margin:0 0 .6rem; font-size:1.15rem}
   color:inherit; text-decoration:none;
 }
 .app a:hover, .app a:focus-visible{border-color:var(--brand); outline:none}
-.app a:focus-visible{box-shadow:0 0 0 3px var(--badge-bg), var(--shadow)}
+.app a:focus-visible{box-shadow:0 0 0 3px var(--focus-ring), var(--shadow)}
 .app .name{display:block; font-weight:600; color:var(--brand)}
 .app a:hover .name{color:var(--brand-dark)}
 .app .about{display:block; margin-top:.2rem; font-size:.92rem; color:var(--muted)}
-.app .badge{
-  display:inline-block; margin-top:.5rem; font-size:.75rem; padding:.1rem .5rem;
-  border-radius:999px; background:var(--badge-bg); color:var(--text);
-}
 [hidden]{display:none !important}
 #noMatch{color:var(--muted)}
 footer{
@@ -86,11 +82,11 @@ footer a:hover{text-decoration:underline}
   <section class="group" aria-labelledby="g-tasks">
     <h2 id="g-tasks">Tasks and planning</h2>
     <ul class="apps">
-      <li class="app"><a href="ToDoMinimal.html"><span class="name">To‑Do Minimal</span><span class="about">The simplest to-do list: add a task, tick it off, delete it.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="ToDoMinimal.html"><span class="name">To‑Do Minimal</span><span class="about">The simplest to-do list: add a task, tick it off, delete it.</span></a></li>
       <li class="app"><a href="QuickTasks.html"><span class="name">QuickTasks</span><span class="about">A task list with Done, Undo and Delete for each task.</span></a></li>
       <li class="app"><a href="TaskBoard.html"><span class="name">TaskBoard</span><span class="about">A three-column board: To Do, Doing and Done, with tasks moved forward or back.</span></a></li>
       <li class="app"><a href="KandamLite.html"><span class="name">KanbanLite</span><span class="about">A drag-and-drop Kanban board with tags, priorities, due dates, search and JSON import and export.</span></a></li>
-      <li class="app"><a href="CalendarioAndPlanner.html"><span class="name">Calendario &amp; Planner</span><span class="about">A month calendar that holds timed events for each day.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="CalendarioAndPlanner.html"><span class="name">Calendar &amp; Planner</span><span class="about">A month calendar that holds timed events for each day.</span></a></li>
       <li class="app"><a href="NotePad.html"><span class="name">NotePad</span><span class="about">Notes with tags, search, pinning and sorting.</span></a></li>
     </ul>
   </section>
@@ -130,7 +126,7 @@ footer a:hover{text-decoration:underline}
     <h2 id="g-demos">Demos</h2>
     <ul class="apps">
       <li class="app"><a href="ShopLite.html"><span class="name">ShopLite</span><span class="about">A demo store: a catalog with search, filter and sort, and a cart. Nothing is really sold.</span></a></li>
-      <li class="app"><a href="QuizOffline.html"><span class="name">Quiz Offline</span><span class="about">A three-question multiple-choice quiz with a score.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="QuizOffline.html"><span class="name">Quiz Offline</span><span class="about">A three-question multiple-choice quiz with a score.</span></a></li>
       <li class="app"><a href="EventSpot.html"><span class="name">EventSpot</span><span class="about">A landing page for an event, with a countdown and a schedule.</span></a></li>
     </ul>
   </section>

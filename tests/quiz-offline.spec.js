@@ -16,15 +16,15 @@ test('the quiz can be played again after it ends', async ({ page }) => {
   const firstQuestion = await page.locator('#quiz h2').innerText();
 
   await answerAll(page, 1);
-  await expect(page.locator('#quiz h2')).toHaveText('Finito!');
-  await expect(page.locator('#quiz p')).toHaveText('Punteggio: 3/3');
+  await expect(page.locator('#quiz h2')).toHaveText('Finished!');
+  await expect(page.locator('#quiz p')).toHaveText('Score: 3/3');
 
-  await page.getByRole('button', { name: 'Ricomincia' }).click();
+  await page.getByRole('button', { name: 'Play again' }).click();
   await expect(page.locator('#quiz h2')).toHaveText(firstQuestion);
   await expect(page.locator('#quiz button')).toHaveCount(3);
   await expect(page.locator('#score')).toHaveText('');
 
   await answerAll(page, 0);
-  await expect(page.locator('#quiz p')).toHaveText('Punteggio: 0/3');
+  await expect(page.locator('#quiz p')).toHaveText('Score: 0/3');
   expect(errors).toEqual([]);
 });

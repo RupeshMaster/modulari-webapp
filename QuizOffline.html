@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,9 +39,9 @@ button.wrong{background:var(--error); color:#fff}
 <script>
 (function(){
   const quizData = [
-    {q:"Qual è la capitale della Francia?",a:["Roma","Parigi","Madrid"],c:1},
-    {q:"In che anno è iniziato il nuovo millennio?",a:["2000","2001","1999"],c:1},
-    {q:"Qual è il pianeta più vicino al Sole?",a:["Venere","Mercurio","Marte"],c:1}
+    {q:"What is the capital of France?",a:["Rome","Paris","Madrid"],c:1},
+    {q:"In which year did the new millennium begin?",a:["2000","2001","1999"],c:1},
+    {q:"Which planet is closest to the Sun?",a:["Venus","Mercury","Mars"],c:1}
   ];
   let current = 0;
   let score = 0;
@@ -50,8 +50,8 @@ button.wrong{background:var(--error); color:#fff}
 
   function renderQuestion(){
     if(current >= quizData.length){
-      quizEl.innerHTML = `<h2>Finito!</h2><p>Punteggio: ${score}/${quizData.length}</p>` +
-        `<button type="button" id="restart">Ricomincia</button>`;
+      quizEl.innerHTML = `<h2>Finished!</h2><p>Score: ${score}/${quizData.length}</p>` +
+        `<button type="button" id="restart">Play again</button>`;
       document.getElementById('restart').addEventListener('click', ()=>{
         current = 0;
         score = 0;
@@ -74,7 +74,7 @@ button.wrong{background:var(--error); color:#fff}
     });
     if(idx === quizData[current].c) score++;
     current++;
-    scoreEl.textContent = `Punteggio: ${score}/${quizData.length}`;
+    scoreEl.textContent = `Score: ${score}/${quizData.length}`;
     setTimeout(renderQuestion, 1200);
   };
 

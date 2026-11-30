@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Calendario & Planner Offline</title>
+<title>Calendar & Planner Offline</title>
 <style>
 :root{
   --bg:#f7f9fc; --panel:#fff; --border:#dadde5;
@@ -53,27 +53,27 @@ input,textarea{
 </head>
 <body>
 
-<h1>Calendario & Planner</h1>
+<h1>Calendar & Planner</h1>
 
 <div class="controls">
-  <button id="prevMonth">&lt; Precedente</button>
+  <button id="prevMonth">&lt; Previous</button>
   <div id="monthYear"></div>
-  <button id="nextMonth">Successivo &gt;</button>
+  <button id="nextMonth">Next &gt;</button>
 </div>
 
 <div class="calendar" id="calendar"></div>
 
 <div class="modal hidden" id="eventModal">
   <div class="modal-content">
-    <h2 id="modalTitle">Nuovo evento</h2>
+    <h2 id="modalTitle">New event</h2>
     <form id="eventForm">
-      <input type="text" id="eventTitle" aria-label="Titolo" placeholder="Titolo" required>
-      <textarea id="eventDesc" aria-label="Descrizione" placeholder="Descrizione"></textarea>
-      <input type="time" id="eventTime" aria-label="Ora">
+      <input type="text" id="eventTitle" aria-label="Title" placeholder="Title" required>
+      <textarea id="eventDesc" aria-label="Description" placeholder="Description"></textarea>
+      <input type="time" id="eventTime" aria-label="Time">
       <div style="margin-top:.5rem;display:flex;gap:.5rem;justify-content:space-between">
-        <button type="submit">Salva</button>
-        <button type="button" id="deleteEvent" style="background:#c0392b">Elimina</button>
-        <button type="button" id="cancelModal" style="background:#777">Annulla</button>
+        <button type="submit">Save</button>
+        <button type="button" id="deleteEvent" style="background:#c0392b">Delete</button>
+        <button type="button" id="cancelModal" style="background:#777">Cancel</button>
       </div>
     </form>
   </div>
@@ -133,7 +133,7 @@ input,textarea{
     eventTitle.value = ev ? ev.title : '';
     eventDesc.value = ev ? (ev.desc || '') : '';
     eventTime.value = ev ? (ev.time || '') : '';
-    modalTitle.textContent = ev ? "Modifica evento" : "Nuovo evento";
+    modalTitle.textContent = ev ? "Edit event" : "New event";
     deleteBtn.style.display = ev ? '' : 'none';
     modal.classList.remove('hidden');
     eventTitle.focus();
@@ -148,9 +148,9 @@ input,textarea{
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
     const daysInMonth = new Date(currentYear, currentMonth+1, 0).getDate();
     monthYearEl.textContent = new Date(currentYear, currentMonth)
-      .toLocaleString('it-IT',{month:'long', year:'numeric'});
+      .toLocaleString('en',{month:'long', year:'numeric'});
 
-    const blanks = (firstDay+6)%7; // lunedì=0
+    const blanks = (firstDay+6)%7; // Monday=0
     for(let i=0; i<blanks; i++){
       const blankCell = document.createElement('div');
       calendarEl.appendChild(blankCell);
