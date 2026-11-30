@@ -109,28 +109,48 @@ footer a:hover{text-decoration:underline}
   const KEY='habittracker_items';
   $('#year').textContent=new Date().getFullYear();
   const els={habitName:$('#habitName'),addBtn:$('#addBtn'),habitList:$('#habitList')};
-  let habits=JSON.parse(localStorage.getItem(KEY)||'[]');
+  // A habit is {name, streak, lastDone}; lastDone is the local day (YYYY-MM-DD) it was last marked done.
+  // Habits saved before days were tracked have no lastDone and start again from zero.
+  let habits=JSON.parse(localStorage.getItem(KEY)||'[]').map(h=>({
+    name:h.name, streak:h.lastDone?(Number(h.streak)||0):0, lastDone:h.lastDone||''
+  }));
 
   function save(){localStorage.setItem(KEY,JSON.stringify(habits));}
   function escapeHTML(str){return(str||'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}
 
+  function dayString(d){
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function today(){return dayString(new Date());}
+  function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return dayString(d);}
+  // The streak still counts while the habit was done today or yesterday; a missed day ends it.
+  function currentStreak(h){return (h.lastDone===today()||h.lastDone===yesterday())?h.streak:0;}
+
   function render(){
     els.habitList.innerHTML='';
     habits.forEach((h,i)=>{
+      const done=h.lastDone===today();
+      const streak=currentStreak(h);
       const div=document.createElement('div');
-      div.className='habit'+(h.done?' done':'');
+      div.className='habit'+(done?' done':'');
       div.innerHTML=`<h3>${escapeHTML(h.name)}</h3>
-        <div class="meta">Streak: ${h.streak} days</div>
+        <div class="meta">Streak: ${streak} day${streak===1?'':'s'}</div>
         <div class="actions">
-          <button data-action="toggle">${h.done?'Mark Undone':'Mark Done'}</button>
+          <button data-action="toggle">${done?'Mark Undone':'Mark Done'}</button>
           <button data-action="delete">Delete</button>
         </div>`;
       div.querySelectorAll('button').forEach(btn=>{
         btn.onclick=()=>{
           if(btn.dataset.action==='delete'){habits.splice(i,1);}
           if(btn.dataset.action==='toggle'){
-            if(h.done){ h.done=false; h.streak=0; }
-            else { h.done=true; h.streak+=1; }
+            if(h.lastDone===today()){
+              // Undo today's mark: back to the streak as it stood yesterday.
+              h.streak=Math.max(0,h.streak-1);
+              h.lastDone=h.streak>0?yesterday():'';
+            }else{
+              h.streak=currentStreak(h)+1;
+              h.lastDone=today();
+            }
           }
           save();render();
         };
@@ -142,7 +162,7 @@ footer a:hover{text-decoration:underline}
   function addHabit(){
     const name=els.habitName.value.trim();
     if(!name) return;
-    habits.push({name,done:false,streak:0});
+    habits.push({name,streak:0,lastDone:''});
     save();
     els.habitName.value='';
     els.habitName.focus();
@@ -153,6 +173,9 @@ footer a:hover{text-decoration:underline}
   els.habitName.addEventListener('keydown',e=>{
     if(e.key==='Enter'){e.preventDefault();addHabit();}
   });
+
+  // A tab left open overnight shows the new day when it is looked at again.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) render();});
 
   render();
 })();
