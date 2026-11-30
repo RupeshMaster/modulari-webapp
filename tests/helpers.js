@@ -5,9 +5,9 @@ const { pathToFileURL } = require('url');
 
 const ROOT = path.resolve(__dirname, '..');
 
-/** File names of every app in the collection. */
+/** File names of every app in the collection. `index.html` is the page that links to them, not an app. */
 function appFiles() {
-  return fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).sort();
+  return fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== 'index.html').sort();
 }
 
 /** Opens an app straight from disk, the way a user would, and collects script errors. */
@@ -46,4 +46,4 @@ async function reloadApp(page) {
   }).toPass();
 }
 
-module.exports = { appFiles, openApp, reloadApp, stored };
+module.exports = { ROOT, appFiles, openApp, reloadApp, stored };

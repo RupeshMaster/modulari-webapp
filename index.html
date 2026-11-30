@@ -1,0 +1,174 @@
+<!--
+  Application: Modulari WebApp — app index
+  License: GPL v3
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modulari WebApp — All Apps</title>
+<meta name="description" content="Index of the Modulari WebApp collection: 22 stand-alone, single-file, offline web apps.">
+<style>
+:root{
+  --bg:#f9fafc; --panel:#fff; --text:#1d1f25; --muted:#6d727d;
+  --brand:#2f7df6; --brand-dark:#1f63cc; --radius:12px; --shadow:0 6px 18px rgba(0,0,0,.08);
+  --border:#e6e8ef; --badge-bg:#eef3ff;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1016; --panel:#181b22; --text:#e6e9ef; --muted:#a5aab6;
+    --brand:#7fb0ff; --brand-dark:#a9c9ff; --border:#2a2f3a; --badge-bg:#222a3a;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:clamp(15px,1.2vw,16px)/1.55 system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+}
+header{
+  background:var(--panel); box-shadow:var(--shadow); padding:1rem; text-align:center;
+}
+header h1{margin:0; font-size:clamp(1.6rem,4vw,2.1rem)}
+header p{margin:.25rem 0 0; color:var(--muted)}
+main{flex:1; width:100%; max-width:1100px; margin:1rem auto 2rem; padding:0 1rem}
+.filter{
+  display:grid; gap:.35rem; background:var(--panel); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow); padding:1rem; margin-bottom:1.5rem;
+}
+.filter label{font-size:.9rem; color:var(--muted)}
+.filter input{
+  font:inherit; width:100%; padding:.6rem .7rem; border:1px solid var(--border);
+  border-radius:10px; background:var(--bg); color:var(--text);
+}
+section.group{margin-bottom:1.75rem}
+section.group h2{margin:0 0 .6rem; font-size:1.15rem}
+.apps{
+  list-style:none; margin:0; padding:0;
+  display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+}
+.app a{
+  display:block; height:100%; background:var(--panel); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow); padding:.9rem 1rem;
+  color:inherit; text-decoration:none;
+}
+.app a:hover, .app a:focus-visible{border-color:var(--brand); outline:none}
+.app a:focus-visible{box-shadow:0 0 0 3px var(--badge-bg), var(--shadow)}
+.app .name{display:block; font-weight:600; color:var(--brand)}
+.app a:hover .name{color:var(--brand-dark)}
+.app .about{display:block; margin-top:.2rem; font-size:.92rem; color:var(--muted)}
+.app .badge{
+  display:inline-block; margin-top:.5rem; font-size:.75rem; padding:.1rem .5rem;
+  border-radius:999px; background:var(--badge-bg); color:var(--text);
+}
+[hidden]{display:none !important}
+#noMatch{color:var(--muted)}
+footer{
+  background:var(--panel); border-top:1px solid var(--border); color:var(--muted);
+  text-align:center; font-size:.9rem; padding:1rem;
+}
+footer a{color:var(--brand); text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1>Modulari WebApp</h1>
+  <p>22 single-file apps that run offline in your browser. Whatever you save stays on this device.</p>
+</header>
+<main>
+  <div class="filter">
+    <label for="q">Find an app</label>
+    <input id="q" type="search" placeholder="Try “habit” or “notes”" autocomplete="off">
+  </div>
+
+  <section class="group" aria-labelledby="g-tasks">
+    <h2 id="g-tasks">Tasks and planning</h2>
+    <ul class="apps">
+      <li class="app"><a href="ToDoMinimal.html"><span class="name">To‑Do Minimal</span><span class="about">The simplest to-do list: add a task, tick it off, delete it.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="QuickTasks.html"><span class="name">QuickTasks</span><span class="about">A task list with Done, Undo and Delete for each task.</span></a></li>
+      <li class="app"><a href="TaskBoard.html"><span class="name">TaskBoard</span><span class="about">A three-column board: To Do, Doing and Done, with tasks moved forward or back.</span></a></li>
+      <li class="app"><a href="KandamLite.html"><span class="name">KanbanLite</span><span class="about">A drag-and-drop Kanban board with tags, priorities, due dates, search and JSON import and export.</span></a></li>
+      <li class="app"><a href="CalendarioAndPlanner.html"><span class="name">Calendario &amp; Planner</span><span class="about">A month calendar that holds timed events for each day.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="NotePad.html"><span class="name">NotePad</span><span class="about">Notes with tags, search, pinning and sorting.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-money">
+    <h2 id="g-money">Money</h2>
+    <ul class="apps">
+      <li class="app"><a href="BudgetPlanner.html"><span class="name">BudgetPlanner</span><span class="about">Income and expense entries with running totals and a balance.</span></a></li>
+      <li class="app"><a href="ExpenseTrackerLite.html"><span class="name">ExpenseTracker Lite</span><span class="about">Expenses by date and category, with month and category filters and a total.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-habits">
+    <h2 id="g-habits">Habits and fitness</h2>
+    <ul class="apps">
+      <li class="app"><a href="HabitTracker.html"><span class="name">HabitTracker</span><span class="about">Daily habits you mark done each day, with a streak that counts consecutive days.</span></a></li>
+      <li class="app"><a href="HabitTrackerLite.html"><span class="name">HabitTracker Lite</span><span class="about">A minimal daily check-in for habits with streak counts.</span></a></li>
+      <li class="app"><a href="FitTrack.html"><span class="name">FitTrack</span><span class="about">A workout log: date, type, duration and notes.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-collections">
+    <h2 id="g-collections">Collections and journals</h2>
+    <ul class="apps">
+      <li class="app"><a href="BookLog.html"><span class="name">BookLog</span><span class="about">A reading list with a status and a rating for each book.</span></a></li>
+      <li class="app"><a href="MovieVault.html"><span class="name">MovieVault</span><span class="about">A film list with a status and a rating for each movie.</span></a></li>
+      <li class="app"><a href="MusicBox.html"><span class="name">MusicBox</span><span class="about">A track list with artist, album and playlist.</span></a></li>
+      <li class="app"><a href="FoodBook.html"><span class="name">FoodBook</span><span class="about">A recipe book with ingredients and instructions.</span></a></li>
+      <li class="app"><a href="ArtGallery.html"><span class="name">ArtGallery</span><span class="about">An artwork catalog with images, search, a category filter and sorting.</span></a></li>
+      <li class="app"><a href="DesignBoard.html"><span class="name">DesignBoard</span><span class="about">A board of image cards with notes for collecting visual ideas.</span></a></li>
+      <li class="app"><a href="TravelJournal.html"><span class="name">TravelJournal</span><span class="about">A trip diary with place, date and notes.</span></a></li>
+      <li class="app"><a href="WeatherNow.html"><span class="name">WeatherNow</span><span class="about">Weather snapshots you enter by hand for each city, shown in °C or °F. It does not fetch a forecast.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-demos">
+    <h2 id="g-demos">Demos</h2>
+    <ul class="apps">
+      <li class="app"><a href="ShopLite.html"><span class="name">ShopLite</span><span class="about">A demo store: a catalog with search, filter and sort, and a cart. Nothing is really sold.</span></a></li>
+      <li class="app"><a href="QuizOffline.html"><span class="name">Quiz Offline</span><span class="about">A three-question multiple-choice quiz with a score.</span><span class="badge">In Italian</span></a></li>
+      <li class="app"><a href="EventSpot.html"><span class="name">EventSpot</span><span class="about">A landing page for an event, with a countdown and a schedule.</span></a></li>
+    </ul>
+  </section>
+
+  <p id="noMatch" role="status" hidden>No app matches that.</p>
+</main>
+<footer>
+  Modulari WebApp —
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL v3</a>
+</footer>
+<script>
+(function(){
+  'use strict';
+  const q = document.getElementById('q');
+  const groups = Array.from(document.querySelectorAll('section.group'));
+  const noMatch = document.getElementById('noMatch');
+
+  // The links work without this script; it only narrows the list while typing.
+  function filter(){
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    groups.forEach(group=>{
+      let inGroup = 0;
+      group.querySelectorAll('.app').forEach(app=>{
+        const text = app.textContent.toLowerCase();
+        const match = words.every(word=>text.includes(word));
+        app.hidden = !match;
+        if(match) inGroup++;
+      });
+      group.hidden = inGroup === 0;
+      shown += inGroup;
+    });
+    noMatch.hidden = shown > 0;
+  }
+
+  q.addEventListener('input', filter);
+  filter();
+})();
+</script>
+</body>
+</html>
