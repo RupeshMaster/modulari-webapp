@@ -137,7 +137,16 @@ footer a:hover { text-decoration: underline; }
 document.getElementById('year').textContent = new Date().getFullYear();
 const form = document.getElementById('workoutForm');
 const list = document.getElementById('workoutList');
-let workouts = JSON.parse(localStorage.getItem('fittrack_workouts') || '[]');
+// Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+function loadSaved(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('fittrack_workouts') || '[]');
+    return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.date === 'string' && typeof e.type === 'string') : [];
+  }catch{
+    return [];
+  }
+}
+let workouts = loadSaved();
 
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -152,9 +152,15 @@ footer a:hover{text-decoration:underline}
   };
 
   const KEY = 'notepad_notes';
-  let notes = load().map(n => ({...n, createdAt: n.createdAt||Date.now(), updatedAt: n.updatedAt||Date.now(), pinned: !!n.pinned}));
+  let notes = load().map(n => ({...n, tags: Array.isArray(n.tags) ? n.tags : [], createdAt: n.createdAt||Date.now(), updatedAt: n.updatedAt||Date.now(), pinned: !!n.pinned}));
 
-  function load(){ try { return JSON.parse(localStorage.getItem(KEY)||'[]'); } catch { return []; } }
+  // Saved data that cannot be read, or is not a list of notes, is ignored so the app still opens.
+  function load(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY)||'[]');
+      return Array.isArray(saved) ? saved.filter(n => n && typeof n === 'object' && typeof n.title === 'string') : [];
+    } catch { return []; }
+  }
   function save(){ localStorage.setItem(KEY, JSON.stringify(notes)); }
 
   function escapeHTML(str){

@@ -93,7 +93,29 @@ input,textarea{
   const cancelBtn = document.getElementById('cancelModal');
 
   const STORAGE_KEY = 'calendar_events_v1';
-  let events = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  // Saved data that cannot be read, or is not a map of day -> events, is ignored so the app still opens.
+  function loadEvents(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if(!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+      const out = {};
+      Object.entries(saved).forEach(([day, list])=>{
+        if(!Array.isArray(list)) return;
+        const valid = list
+          .filter(ev=>ev && typeof ev === 'object' && typeof ev.title === 'string')
+          .map(ev=>({
+            title: ev.title,
+            desc: typeof ev.desc === 'string' ? ev.desc : '',
+            time: typeof ev.time === 'string' ? ev.time : ''
+          }));
+        if(valid.length) out[day] = valid;
+      });
+      return out;
+    }catch{
+      return {};
+    }
+  }
+  let events = loadEvents();
   let currentMonth = new Date().getMonth();
   let currentYear = new Date().getFullYear();
   let selectedDate = null;

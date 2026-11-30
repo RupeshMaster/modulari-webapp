@@ -143,7 +143,16 @@ footer a:hover{text-decoration:underline}
   const KEY='taskboard_tasks';
   const year=$('#year');year.textContent=new Date().getFullYear();
   const els={title:$('#title'),status:$('#status'),desc:$('#desc'),addBtn:$('#addBtn'),todo:$('#todo'),doing:$('#doing'),done:$('#done')};
-  let tasks=JSON.parse(localStorage.getItem(KEY)||'[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.title === 'string' && ['todo','doing','done'].includes(e.status)) : [];
+    }catch{
+      return [];
+    }
+  }
+  let tasks=loadSaved();
 
   function save(){localStorage.setItem(KEY,JSON.stringify(tasks));}
   function escapeHTML(str){return(str||'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}
