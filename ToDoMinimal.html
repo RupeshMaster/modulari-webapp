@@ -51,8 +51,10 @@ li.done{text-decoration:line-through; color:gray}
 
   form.addEventListener('submit', e=>{
     e.preventDefault();
-    todos.push({text:input.value.trim(), done:false});
+    const text = input.value.trim();
     input.value='';
+    if(!text) return;
+    todos.push({text, done:false});
     save(); render();
   });
 
@@ -68,15 +70,20 @@ li.done{text-decoration:line-through; color:gray}
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   }
   function render(){
-    list.innerHTML = todos.map((t,i)=>`
-      <li class="${t.done?'done':''}">
-        <span onclick="(${toggle})(${i})">${t.text}</span>
-        <button onclick="(${remove})(${i})">✕</button>
-      </li>
-    `).join('');
+    list.replaceChildren(...todos.map((t,i)=>{
+      const li = document.createElement('li');
+      if(t.done) li.className = 'done';
+      const span = document.createElement('span');
+      span.textContent = t.text;
+      span.addEventListener('click', ()=>toggle(i));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '✕';
+      btn.addEventListener('click', ()=>remove(i));
+      li.append(span, btn);
+      return li;
+    }));
   }
-  window.toggle = toggle;
-  window.remove = remove;
 })();
 </script>
 </body>
