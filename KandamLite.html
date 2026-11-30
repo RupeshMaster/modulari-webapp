@@ -355,7 +355,9 @@ main{flex:1; max-width:1200px; margin:1rem auto 2rem; padding:0 1rem; width:100%
 
   function refreshTagFilter(){
     const tags = allTags();
+    const selected = els.filterTag.value;
     els.filterTag.innerHTML = '<option value="">Tag: All</option>' + tags.map(t=>`<option>${escapeHTML(t)}</option>`).join('');
+    els.filterTag.value = tags.includes(selected) ? selected : '';
   }
 
   // ---------- Render ----------
