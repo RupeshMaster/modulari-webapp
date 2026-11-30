@@ -174,7 +174,9 @@ footer a:hover{text-decoration:underline}
 
   function renderFilterTags(){
     const tags = uniqueTags();
+    const selected = el.filterTag.value;
     el.filterTag.innerHTML = '<option value="">All tags</option>' + tags.map(t=>`<option>${escapeHTML(t)}</option>`).join('');
+    el.filterTag.value = tags.includes(selected) ? selected : '';
   }
 
   function summarize(text, max=160){
@@ -289,13 +291,13 @@ footer a:hover{text-decoration:underline}
   }
 
   function addNote(){
-    const title = el.title.value.trim() || 'Untitled';
+    const title = el.title.value.trim();
     const tags = tagListToArray(el.tags.value);
     const content = el.content.value.trim();
     if(!title && !content){ el.title.focus(); return; }
     notes.push({
       id: nanoid(),
-      title, tags, content, pinned:false,
+      title: title || 'Untitled', tags, content, pinned:false,
       createdAt: Date.now(), updatedAt: Date.now()
     });
     save();
