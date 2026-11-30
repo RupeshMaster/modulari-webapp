@@ -21,7 +21,8 @@ input,select,button{
 }
 button{background:var(--accent); color:#fff; border:none; cursor:pointer}
 button.danger{background:var(--danger)}
-table{border-collapse:collapse; width:100%; max-width:800px; background:var(--panel)}
+.table-wrap{width:100%; max-width:800px; overflow-x:auto}
+table{border-collapse:collapse; width:100%; background:var(--panel)}
 th,td{border:1px solid var(--border); padding:.5rem; text-align:left}
 th{background:#eef}
 tfoot td{font-weight:bold}
@@ -56,6 +57,7 @@ tfoot td{font-weight:bold}
   <button id="clearAll" class="danger" type="button">Clear All</button>
 </div>
 
+<div class="table-wrap">
 <table id="expenseTable">
   <thead>
     <tr>
@@ -71,6 +73,7 @@ tfoot td{font-weight:bold}
     </tr>
   </tfoot>
 </table>
+</div>
 
 <script>
 (function(){
@@ -91,36 +94,41 @@ tfoot td{font-weight:bold}
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
   }
 
+  // Rebuilds a filter's options and keeps its selection while that value still exists.
+  function fillFilter(select, allLabel, values){
+    const selected = select.value;
+    select.replaceChildren(new Option(allLabel, ''), ...values.map(v=>new Option(v)));
+    select.value = values.includes(selected) ? selected : '';
+  }
+
   function renderFilters(){
-    // Month filter
-    const months = [...new Set(expenses.map(e=>e.date.slice(0,7)))].sort();
-    filterMonth.innerHTML = '<option value="">All months</option>' + months.map(m=>`<option>${m}</option>`).join('');
-    // Category filter
-    const cats = [...new Set(expenses.map(e=>e.category))].sort();
-    filterCategory.innerHTML = '<option value="">All categories</option>' + cats.map(c=>`<option>${c}</option>`).join('');
+    fillFilter(filterMonth, 'All months', [...new Set(expenses.map(e=>e.date.slice(0,7)))].sort());
+    fillFilter(filterCategory, 'All categories', [...new Set(expenses.map(e=>e.category))].sort());
   }
 
   function render(){
+    renderFilters();
     tableBody.innerHTML = '';
     let total = 0;
     const fm = filterMonth.value;
     const fc = filterCategory.value;
-    expenses
-      .filter(e=>(!fm||e.date.startsWith(fm)) && (!fc||e.category===fc))
-      .forEach((e,i)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${e.date}</td>
-          <td>${e.desc}</td>
-          <td>${e.category}</td>
-          <td>${e.amount.toFixed(2)}</td>
-          <td><button data-index="${i}" class="danger">Delete</button></td>
-        `;
-        tableBody.appendChild(tr);
-        total += e.amount;
+    expenses.forEach((e,i)=>{
+      if((fm && !e.date.startsWith(fm)) || (fc && e.category!==fc)) return;
+      const tr = document.createElement('tr');
+      [e.date, e.desc, e.category, e.amount.toFixed(2)].forEach(text=>{
+        tr.insertCell().textContent = text;
       });
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'danger';
+      btn.textContent = 'Delete';
+      // Position in the full list, which differs from the row number while a filter is on.
+      btn.dataset.index = i;
+      tr.insertCell().appendChild(btn);
+      tableBody.appendChild(tr);
+      total += e.amount;
+    });
     totalAmount.textContent = total.toFixed(2);
-    renderFilters();
   }
 
   form.addEventListener('submit', e=>{
@@ -138,7 +146,7 @@ tfoot td{font-weight:bold}
 
   tableBody.addEventListener('click', e=>{
     if(e.target.tagName==='BUTTON'){
-      expenses.splice(e.target.dataset.index,1);
+      expenses.splice(Number(e.target.dataset.index),1);
       save();
       render();
     }
