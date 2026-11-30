@@ -162,8 +162,17 @@ const list = document.getElementById('taskList');
 const storageKey = 'quicktasks_tasks';
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Saved data that cannot be read is treated as an empty list so the app still opens.
+function readTasks() {
+  try {
+    const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    return Array.isArray(tasks) ? tasks : [];
+  } catch {
+    return [];
+  }
+}
 function loadTasks() {
-  const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  const tasks = readTasks();
   list.innerHTML = '';
   tasks.forEach((t, i) => {
     const li = document.createElement('li');
@@ -193,17 +202,17 @@ function saveTasks(tasks) {
   loadTasks();
 }
 function addTask(text) {
-  const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  const tasks = readTasks();
   tasks.push({ text, done: false });
   saveTasks(tasks);
 }
 function toggleTask(index) {
-  const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  const tasks = readTasks();
   tasks[index].done = !tasks[index].done;
   saveTasks(tasks);
 }
 function deleteTask(index) {
-  const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  const tasks = readTasks();
   tasks.splice(index, 1);
   saveTasks(tasks);
 }
