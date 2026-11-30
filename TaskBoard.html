@@ -106,8 +106,8 @@ footer a:hover{text-decoration:underline}
 <main>
   <section class="controls" aria-label="Add task">
     <div class="row">
-      <input type="text" id="title" placeholder="Task title" required>
-      <select id="status" required>
+      <input type="text" id="title" aria-label="Task title" placeholder="Task title" required>
+      <select id="status" aria-label="Status" required>
         <option value="">Select status</option>
         <option value="todo">To Do</option>
         <option value="doing">Doing</option>
@@ -115,7 +115,7 @@ footer a:hover{text-decoration:underline}
       </select>
       <button id="addBtn" type="button">Add Task</button>
     </div>
-    <input type="text" id="desc" placeholder="Description (optional)">
+    <input type="text" id="desc" aria-label="Description (optional)" placeholder="Description (optional)">
   </section>
   <section class="board">
     <div class="column" data-status="todo">

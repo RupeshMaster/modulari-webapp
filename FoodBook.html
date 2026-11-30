@@ -114,9 +114,9 @@ footer a:hover { text-decoration: underline; }
 </header>
 <main>
   <form id="recipeForm">
-    <input type="text" id="title" placeholder="Recipe title" required>
-    <textarea id="ingredients" placeholder="Ingredients (comma separated)" rows="3" required></textarea>
-    <textarea id="instructions" placeholder="Instructions" rows="4" required></textarea>
+    <input type="text" id="title" aria-label="Recipe title" placeholder="Recipe title" required>
+    <textarea id="ingredients" aria-label="Ingredients (comma separated)" placeholder="Ingredients (comma separated)" rows="3" required></textarea>
+    <textarea id="instructions" aria-label="Instructions" placeholder="Instructions" rows="4" required></textarea>
     <button type="submit">Add Recipe</button>
   </form>
   <div class="recipe-list" id="recipeList"></div>

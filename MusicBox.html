@@ -114,10 +114,10 @@ footer a:hover { text-decoration: underline; }
 </header>
 <main>
   <form id="trackForm">
-    <input type="text" id="title" placeholder="Track title" required>
-    <input type="text" id="artist" placeholder="Artist">
-    <input type="text" id="album" placeholder="Album">
-    <input type="text" id="playlist" placeholder="Playlist">
+    <input type="text" id="title" aria-label="Track title" placeholder="Track title" required>
+    <input type="text" id="artist" aria-label="Artist" placeholder="Artist">
+    <input type="text" id="album" aria-label="Album" placeholder="Album">
+    <input type="text" id="playlist" aria-label="Playlist" placeholder="Playlist">
     <button type="submit">Add Track</button>
   </form>
   <div class="entry-list" id="trackList"></div>
