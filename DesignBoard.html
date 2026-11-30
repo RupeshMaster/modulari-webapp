@@ -118,7 +118,16 @@ footer a:hover{text-decoration:underline}
   const $=s=>document.querySelector(s);
   const year=$('#year');year.textContent=new Date().getFullYear();
   const KEY='designboard_items';
-  let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.title === 'string') : [];
+    }catch{
+      return [];
+    }
+  }
+  let items=loadSaved();
 
   const el={
     title:$('#title'),image:$('#image'),notes:$('#notes'),addBtn:$('#addBtn'),board:$('#board')

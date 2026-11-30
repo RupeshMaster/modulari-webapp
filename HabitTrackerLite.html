@@ -48,7 +48,18 @@ button.danger{background:#c0392b}
 <script>
 (function(){
   const STORAGE_KEY = 'habit_tracker_data';
-  let habits = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.name === 'string') : [];
+    }catch{
+      return [];
+    }
+  }
+  let habits = loadSaved().map(h => ({
+    name: h.name, streak: Number(h.streak) || 0, lastCheck: typeof h.lastCheck === 'string' ? h.lastCheck : ''
+  }));
 
   const form = document.getElementById('habitForm');
   const habitName = document.getElementById('habitName');

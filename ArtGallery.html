@@ -241,7 +241,16 @@ footer a:hover { text-decoration: underline; }
   yearEl.textContent = new Date().getFullYear();
 
   const STORAGE_KEY = 'artgallery_items';
-  let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.title === 'string') : [];
+    }catch{
+      return [];
+    }
+  }
+  let items = loadSaved()
     .map(it => ({...it, id: it.id || cryptoRandomId(), createdAt: it.createdAt || Date.now()}));
 
   const el = {

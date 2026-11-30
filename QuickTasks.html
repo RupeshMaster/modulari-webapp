@@ -162,11 +162,11 @@ const list = document.getElementById('taskList');
 const storageKey = 'quicktasks_tasks';
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Saved data that cannot be read is treated as an empty list so the app still opens.
+// Saved data that cannot be read, or is not a list of tasks, is ignored so the app still opens.
 function readTasks() {
   try {
     const tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    return Array.isArray(tasks) ? tasks : [];
+    return Array.isArray(tasks) ? tasks.filter(t => t && typeof t === 'object' && typeof t.text === 'string') : [];
   } catch {
     return [];
   }

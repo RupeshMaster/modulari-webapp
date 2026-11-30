@@ -46,7 +46,16 @@ li.done{text-decoration:line-through; color:gray}
   const list = document.getElementById('todoList');
   const STORAGE_KEY = 'todo_minimal_items';
 
-  let todos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.text === 'string') : [];
+    }catch{
+      return [];
+    }
+  }
+  let todos = loadSaved();
   render();
 
   form.addEventListener('submit', e=>{

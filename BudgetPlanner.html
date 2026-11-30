@@ -123,7 +123,16 @@ footer a:hover{text-decoration:underline}
   $('#year').textContent=new Date().getFullYear();
   const els={desc:$('#desc'),amount:$('#amount'),type:$('#type'),addBtn:$('#addBtn'),table:$('#table tbody'),
     totalIncome:$('#totalIncome'),totalExpense:$('#totalExpense'),balance:$('#balance')};
-  let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.desc === 'string' && Number.isFinite(e.amount) && (e.type === 'income' || e.type === 'expense')) : [];
+    }catch{
+      return [];
+    }
+  }
+  let entries=loadSaved();
 
   function save(){localStorage.setItem(KEY,JSON.stringify(entries));}
   function escapeHTML(str){return(str||'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}

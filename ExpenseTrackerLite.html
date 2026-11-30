@@ -78,7 +78,16 @@ tfoot td{font-weight:bold}
 <script>
 (function(){
   const STORAGE_KEY = 'expense_tracker_data';
-  let expenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  // Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+  function loadSaved(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.desc === 'string' && typeof e.date === 'string' && typeof e.category === 'string' && Number.isFinite(e.amount)) : [];
+    }catch{
+      return [];
+    }
+  }
+  let expenses = loadSaved();
 
   const form = document.getElementById('expenseForm');
   const desc = document.getElementById('desc');

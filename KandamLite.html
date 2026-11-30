@@ -274,14 +274,35 @@ main{flex:1; max-width:1200px; margin:1rem auto 2rem; padding:0 1rem; width:100%
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
       if(!raw) return seed();
-      const parsed = JSON.parse(raw);
-      // minimal validation
-      if(!parsed.columns || !parsed.tasks) return seed();
-      return parsed;
+      return normalizeState(JSON.parse(raw)) || seed();
     }catch(e){
       console.warn('Load failed, seeding', e);
       return seed();
     }
+  }
+
+  // Builds a usable board from saved or imported data, or returns null when it is not a board at all.
+  function normalizeState(obj){
+    if(!obj || !Array.isArray(obj.columns) || !obj.tasks || typeof obj.tasks !== 'object') return null;
+    const columns = obj.columns.filter(c=>c && typeof c.id === 'string' && typeof c.name === 'string');
+    if(!columns.length) return null;
+    const tasks = {};
+    Object.values(obj.tasks).forEach(t=>{
+      if(!t || typeof t !== 'object' || typeof t.id !== 'string') return;
+      tasks[t.id] = {
+        ...t,
+        title: typeof t.title === 'string' ? t.title : '',
+        desc: typeof t.desc === 'string' ? t.desc : '',
+        tags: Array.isArray(t.tags) ? t.tags.filter(tag=>typeof tag === 'string') : [],
+        priority: ['low','medium','high'].includes(t.priority) ? t.priority : 'medium',
+        due: typeof t.due === 'string' ? t.due : '',
+        // A task in a column that no longer exists would be invisible.
+        column: columns.some(c=>c.id === t.column) ? t.column : columns[0].id,
+        order: Number.isFinite(t.order) ? t.order : 0,
+        createdAt: Number.isFinite(t.createdAt) ? t.createdAt : 0
+      };
+    });
+    return { columns, tasks };
   }
 
   function seed(){
@@ -630,9 +651,9 @@ main{flex:1; max-width:1200px; margin:1rem auto 2rem; padding:0 1rem; width:100%
 
   function doImport(){
     try{
-      const obj = JSON.parse(els.ioArea.value);
-      if(!obj || !obj.columns || !obj.tasks) throw new Error('Invalid schema');
-      state = obj;
+      const next = normalizeState(JSON.parse(els.ioArea.value));
+      if(!next) throw new Error('Invalid schema');
+      state = next;
       save();
       render();
       closeIO();

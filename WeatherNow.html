@@ -194,13 +194,20 @@ footer a:hover{text-decoration:underline}
   ui.unitPref.value = pref.unit || 'C';
 
   function loadCities(){
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); } catch { return []; }
+    // Saved data that cannot be read, or is not a list of snapshots, is ignored so the app still opens.
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+      return Array.isArray(saved) ? saved.filter(c => c && typeof c === 'object' && typeof c.city === 'string' && Number.isFinite(c.tempC)) : [];
+    } catch { return []; }
   }
   function saveCities(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cities));
   }
   function loadPref(){
-    try { return JSON.parse(localStorage.getItem(PREF_KEY)||'{}'); } catch { return {}; }
+    try {
+      const saved = JSON.parse(localStorage.getItem(PREF_KEY)||'{}');
+      return saved && typeof saved === 'object' ? saved : {};
+    } catch { return {}; }
   }
   function savePref(){
     localStorage.setItem(PREF_KEY, JSON.stringify(pref));

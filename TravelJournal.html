@@ -130,7 +130,16 @@ footer a:hover { text-decoration: underline; }
 document.getElementById('year').textContent = new Date().getFullYear();
 const form = document.getElementById('entryForm');
 const list = document.getElementById('entryList');
-let entries = JSON.parse(localStorage.getItem('traveljournal_entries') || '[]');
+// Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+function loadSaved(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('traveljournal_entries') || '[]');
+    return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.location === 'string') : [];
+  }catch{
+    return [];
+  }
+}
+let entries = loadSaved();
 
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

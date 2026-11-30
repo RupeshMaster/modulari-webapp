@@ -136,7 +136,16 @@ footer a:hover { text-decoration: underline; }
 document.getElementById('year').textContent = new Date().getFullYear();
 const form = document.getElementById('movieForm');
 const list = document.getElementById('movieList');
-let movies = JSON.parse(localStorage.getItem('movievault_movies') || '[]');
+// Saved data that cannot be read, or is not a list of entries, is ignored so the app still opens.
+function loadSaved(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('movievault_movies') || '[]');
+    return Array.isArray(saved) ? saved.filter(e => e && typeof e === 'object' && typeof e.title === 'string') : [];
+  }catch{
+    return [];
+  }
+}
+let movies = loadSaved();
 
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

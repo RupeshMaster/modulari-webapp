@@ -229,7 +229,12 @@ footer a:hover{text-decoration:underline}
   let cart = loadCart();
 
   function loadCart(){
-    try { return JSON.parse(localStorage.getItem(CART_KEY)||'{}'); } catch { return {}; }
+    try {
+      const saved = JSON.parse(localStorage.getItem(CART_KEY)||'{}');
+      if(!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+      // Keep only whole, positive quantities; anything else would break the totals.
+      return Object.fromEntries(Object.entries(saved).filter(([,qty])=>Number.isInteger(qty) && qty > 0));
+    } catch { return {}; }
   }
   function saveCart(){
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
