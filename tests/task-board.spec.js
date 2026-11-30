@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { openApp } = require('./helpers');
+const { openApp, stored } = require('./helpers');
 
 const columnBoxes = (page) =>
   page.locator('.board .column').evaluateAll((cols) => cols.map((c) => {
@@ -53,3 +53,23 @@ for (const width of [720, 768, 1280]) {
     expect(boxes[2].right).toBeLessThanOrEqual(width);
   });
 }
+
+test('a task can be moved forward and back between the columns', async ({ page }) => {
+  await openApp(page, 'TaskBoard.html');
+  await addTask(page, 'Write the weekly report', 'todo');
+  const card = (column) => page.locator(`#${column} .task`);
+  const buttons = (column) => card(column).locator('button');
+
+  await expect(buttons('todo')).toHaveText(['Next', 'Delete']);
+  await card('todo').getByRole('button', { name: 'Next' }).click();
+  await expect(buttons('doing')).toHaveText(['Back', 'Next', 'Delete']);
+  await card('doing').getByRole('button', { name: 'Next' }).click();
+  await expect(buttons('done')).toHaveText(['Back', 'Delete']);
+
+  await card('done').getByRole('button', { name: 'Back' }).click();
+  await expect(card('doing')).toHaveCount(1);
+  await card('doing').getByRole('button', { name: 'Back' }).click();
+  await expect(card('todo')).toHaveCount(1);
+  await expect(card('doing')).toHaveCount(0);
+  expect(await stored(page, 'taskboard_tasks')).toEqual([{ title: 'Write the weekly report', status: 'todo', desc: '' }]);
+});
