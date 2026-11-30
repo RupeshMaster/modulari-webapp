@@ -42,3 +42,37 @@ test('the tag filter falls back to all when its last task is removed', async ({ 
   await expect(cardTitles(page)).toHaveCount(1);
   await expect(cardTitles(page)).toContainText('Add your first task');
 });
+
+test('clicking a card opens it for editing, as the sample task promises', async ({ page }) => {
+  await openApp(page, 'KandamLite.html');
+  const card = page.locator('#board .card', { hasText: 'Welcome to KanbanLite' });
+
+  await card.locator('.title').click();
+  await expect(page.locator('#taskModal')).toBeVisible();
+  await expect(page.locator('#taskModalTitle')).toHaveText('Edit Task');
+  await expect(page.locator('#title')).toHaveValue('Welcome to KanbanLite');
+  await expect(page.locator('#desc')).toHaveValue(/Click a card to edit/);
+
+  await page.fill('#title', 'Renamed');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('#taskModal')).toBeHidden();
+  await expect(page.locator('#board .card .title')).toHaveText(['Renamed', 'Add your first task']);
+});
+
+test('the Remove button on a card does not open the editor', async ({ page }) => {
+  await openApp(page, 'KandamLite.html');
+  await page.locator('#board .card', { hasText: 'Welcome to KanbanLite' }).getByRole('button', { name: 'Remove' }).click();
+
+  await expect(page.locator('#taskModal')).toBeHidden();
+  await expect(page.locator('#board .card')).toHaveCount(1);
+});
+
+test.describe('in a time zone behind UTC', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  test('the sample task is due on the local day, also in the evening', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-11-30T18:00:00-08:00') });
+    await openApp(page, 'KandamLite.html');
+    await expect(page.locator('#board .card', { hasText: 'Add your first task' })).toContainText('Due: 2026-11-30');
+  });
+});
