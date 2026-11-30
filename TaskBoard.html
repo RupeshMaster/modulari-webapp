@@ -156,6 +156,7 @@ footer a:hover{text-decoration:underline}
         div.className='task';
         div.innerHTML=`<h3>${escapeHTML(t.title)}</h3>${t.desc?`<p>${escapeHTML(t.desc)}</p>`:''}
           <div class="actions">
+            ${status!=='todo'?'<button data-action="back">Back</button>':''}
             ${status!=='done'?'<button data-action="next">Next</button>':''}
             <button data-action="delete">Delete</button>
           </div>`;
@@ -164,6 +165,9 @@ footer a:hover{text-decoration:underline}
             if(btn.dataset.action==='delete'){tasks.splice(tasks.indexOf(t),1);}
             if(btn.dataset.action==='next'){
               if(t.status==='todo') t.status='doing'; else if(t.status==='doing') t.status='done';
+            }
+            if(btn.dataset.action==='back'){
+              if(t.status==='done') t.status='doing'; else if(t.status==='doing') t.status='todo';
             }
             save();render();
           };
