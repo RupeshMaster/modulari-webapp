@@ -1,0 +1,12 @@
+{
+  "name": "modulari-webapp-tests",
+  "private": true,
+  "description": "Browser tests for the Modulari WebApp collection. The apps themselves need no install.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
