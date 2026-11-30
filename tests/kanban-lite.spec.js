@@ -76,3 +76,16 @@ test.describe('in a time zone behind UTC', () => {
     await expect(page.locator('#board .card', { hasText: 'Add your first task' })).toContainText('Due: 2026-11-30');
   });
 });
+
+test('a tag with an apostrophe is listed and filters as typed', async ({ page }) => {
+  await openApp(page, 'KandamLite.html');
+  await page.click('#addTask');
+  await page.fill('#title', 'Call the plumber');
+  await page.fill('#tags', "don't forget");
+  await page.getByRole('button', { name: 'Save' }).click();
+
+  await expect(page.locator('#filterTag option')).toHaveText(['Tag: All', "don't forget", 'getting-started', 'intro']);
+  await page.selectOption('#filterTag', "don't forget");
+  await expect(cardTitles(page)).toHaveCount(1);
+  await expect(cardTitles(page)).toContainText('Call the plumber');
+});
