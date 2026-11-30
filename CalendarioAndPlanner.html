@@ -97,29 +97,24 @@ input,textarea{
   let currentMonth = new Date().getMonth();
   let currentYear = new Date().getFullYear();
   let selectedDate = null;
+  // Position of the event being edited in its day's list, or null while adding a new one.
+  let selectedIndex = null;
 
   function saveEvents(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
   }
 
-  function openModal(dateStr){
+  function openModal(dateStr, index = null){
     selectedDate = dateStr;
-    const existing = events[dateStr] || [];
-    if(existing.length === 1){
-      const e = existing[0];
-      eventTitle.value = e.title;
-      eventDesc.value = e.desc;
-      eventTime.value = e.time || '';
-      modalTitle.textContent = "Modifica evento";
-      deleteBtn.style.display = '';
-    }else{
-      eventTitle.value = '';
-      eventDesc.value = '';
-      eventTime.value = '';
-      modalTitle.textContent = "Nuovo evento";
-      deleteBtn.style.display = 'none';
-    }
+    selectedIndex = index;
+    const ev = index === null ? null : (events[dateStr] || [])[index];
+    eventTitle.value = ev ? ev.title : '';
+    eventDesc.value = ev ? (ev.desc || '') : '';
+    eventTime.value = ev ? (ev.time || '') : '';
+    modalTitle.textContent = ev ? "Modifica evento" : "Nuovo evento";
+    deleteBtn.style.display = ev ? '' : 'none';
     modal.classList.remove('hidden');
+    eventTitle.focus();
   }
 
   function closeModal(){
@@ -150,10 +145,16 @@ input,textarea{
       cell.appendChild(head);
 
       if(events[dateStr]){
-        events[dateStr].forEach(ev=>{
+        events[dateStr].forEach((ev, index)=>{
           const evEl = document.createElement('div');
           evEl.className = 'event';
           evEl.textContent = ev.time ? `${ev.time} ${ev.title}` : ev.title;
+          if(ev.desc) evEl.title = ev.desc;
+          // An event opens itself; the rest of the day cell adds a new one.
+          evEl.addEventListener('click', e=>{
+            e.stopPropagation();
+            openModal(dateStr, index);
+          });
           cell.appendChild(evEl);
         });
       }
@@ -171,19 +172,25 @@ input,textarea{
   eventForm.addEventListener('submit', e=>{
     e.preventDefault();
     if(!selectedDate) return;
-    events[selectedDate] = [{
-      title:eventTitle.value.trim(),
-      desc:eventDesc.value.trim(),
-      time:eventTime.value
-    }];
+    const title = eventTitle.value.trim();
+    if(!title){ eventTitle.value = ''; eventTitle.focus(); return; }
+    const ev = {title, desc:eventDesc.value.trim(), time:eventTime.value};
+    const list = events[selectedDate] || [];
+    if(selectedIndex === null) list.push(ev);
+    else list[selectedIndex] = ev;
+    // Events without a time come first, the others in time order.
+    list.sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    events[selectedDate] = list;
     saveEvents();
     closeModal();
     renderCalendar();
   });
 
   deleteBtn.addEventListener('click', ()=>{
-    if(selectedDate && events[selectedDate]){
-      delete events[selectedDate];
+    const list = events[selectedDate];
+    if(list && selectedIndex !== null){
+      list.splice(selectedIndex,1);
+      if(!list.length) delete events[selectedDate];
       saveEvents();
     }
     closeModal();
