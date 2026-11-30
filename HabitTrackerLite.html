@@ -58,10 +58,23 @@ button.danger{background:#c0392b}
     localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
   }
 
+  // Days are local calendar days: toISOString() is UTC and rolls over hours early or late.
+  function dayString(d){
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function yesterdayString(){
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dayString(d);
+  }
+
   function render(){
     habitList.innerHTML = '';
-    const today = new Date().toISOString().slice(0,10);
+    const today = dayString(new Date());
+    const yesterday = yesterdayString();
     habits.forEach((h,i)=>{
+      // A streak that was not continued yesterday or today is over.
+      const streak = (h.lastCheck === today || h.lastCheck === yesterday) ? h.streak : 0;
       const div = document.createElement('div');
       div.className = 'habit';
       const info = document.createElement('div');
@@ -71,7 +84,7 @@ button.danger{background:#c0392b}
       name.textContent = h.name;
       const meta = document.createElement('div');
       meta.className = 'habit-meta';
-      meta.textContent = `Streak: ${h.streak} day(s)`;
+      meta.textContent = `Streak: ${streak} day(s)`;
       info.appendChild(name);
       info.appendChild(meta);
       const btn = document.createElement('button');
@@ -80,15 +93,7 @@ button.danger{background:#c0392b}
       btn.disabled = h.lastCheck === today;
       btn.addEventListener('click', ()=>{
         if(h.lastCheck !== today){
-          // if yesterday, increment streak, else reset to 1
-          const yesterday = new Date();
-          yesterday.setDate(yesterday.getDate() - 1);
-          const yStr = yesterday.toISOString().slice(0,10);
-          if(h.lastCheck === yStr){
-            h.streak++;
-          } else {
-            h.streak = 1;
-          }
+          h.streak = streak + 1;
           h.lastCheck = today;
           save();
           render();
@@ -102,11 +107,16 @@ button.danger{background:#c0392b}
 
   form.addEventListener('submit', e=>{
     e.preventDefault();
-    habits.push({name:habitName.value.trim(), streak:0, lastCheck:''});
+    const name = habitName.value.trim();
     habitName.value = '';
+    if(!name) return;
+    habits.push({name, streak:0, lastCheck:''});
     save();
     render();
   });
+
+  // A tab left open overnight shows the new day when it is looked at again.
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) render(); });
 
   render();
 })();
