@@ -133,15 +133,19 @@ const form = document.getElementById('trackForm');
 const list = document.getElementById('trackList');
 let tracks = JSON.parse(localStorage.getItem('musicbox_tracks') || '[]');
 
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function renderTracks(){
   list.innerHTML = '';
   tracks.forEach((t, i) => {
     const div = document.createElement('div');
     div.className = 'entry';
     div.innerHTML = `
-      <h3>${t.title}${t.artist ? ` <small>by ${t.artist}</small>` : ''}</h3>
-      ${t.album ? `<p><strong>Album:</strong> ${t.album}</p>` : ''}
-      ${t.playlist ? `<p><strong>Playlist:</strong> ${t.playlist}</p>` : ''}
+      <h3>${escapeHTML(t.title)}${t.artist ? ` <small>by ${escapeHTML(t.artist)}</small>` : ''}</h3>
+      ${t.album ? `<p><strong>Album:</strong> ${escapeHTML(t.album)}</p>` : ''}
+      ${t.playlist ? `<p><strong>Playlist:</strong> ${escapeHTML(t.playlist)}</p>` : ''}
       <button data-index="${i}">Delete</button>
     `;
     div.querySelector('button').onclick = () => {
