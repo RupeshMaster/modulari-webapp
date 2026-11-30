@@ -132,15 +132,19 @@ const form = document.getElementById('recipeForm');
 const list = document.getElementById('recipeList');
 let recipes = JSON.parse(localStorage.getItem('foodbook_recipes') || '[]');
 
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function renderRecipes(){
   list.innerHTML = '';
   recipes.forEach((r, i) => {
     const div = document.createElement('div');
     div.className = 'recipe';
     div.innerHTML = `
-      <h3>${r.title}</h3>
-      <p><strong>Ingredients:</strong> ${r.ingredients}</p>
-      <p>${r.instructions}</p>
+      <h3>${escapeHTML(r.title)}</h3>
+      <p><strong>Ingredients:</strong> ${escapeHTML(r.ingredients)}</p>
+      <p>${escapeHTML(r.instructions)}</p>
       <button data-index="${i}">Delete</button>
     `;
     div.querySelector('button').onclick = () => {
