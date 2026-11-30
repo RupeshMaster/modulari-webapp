@@ -242,7 +242,7 @@ footer a:hover { text-decoration: underline; }
 
   const STORAGE_KEY = 'artgallery_items';
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    .map(it => ({...it, createdAt: it.createdAt || Date.now()}));
+    .map(it => ({...it, id: it.id || cryptoRandomId(), createdAt: it.createdAt || Date.now()}));
 
   const el = {
     title: $('#title'),
@@ -268,8 +268,10 @@ footer a:hover { text-decoration: underline; }
 
   function renderCategories(){
     const cats = categories();
+    const selected = el.filterCat.value;
     el.filterCat.innerHTML = '<option value="">All categories</option>' +
       cats.map(c => `<option>${escapeHTML(c)}</option>`).join('');
+    el.filterCat.value = cats.includes(selected) ? selected : '';
   }
 
   function escapeHTML(str){
@@ -278,10 +280,10 @@ footer a:hover { text-decoration: underline; }
     }[s]));
   }
 
-  function cardTemplate(it, idx){
+  function cardTemplate(it){
     const hasImg = (it.image || '').trim().length > 0;
     return `
-      <article class="card" data-idx="${idx}">
+      <article class="card" data-id="${escapeHTML(it.id)}">
         ${hasImg
           ? `<div class="thumb"><img loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(it.image)}" alt="${escapeHTML(it.title)}"></div>`
           : `<div class="thumb">No image</div>`
@@ -308,7 +310,7 @@ footer a:hover { text-decoration: underline; }
     let out = list.filter(it => {
       const hay = `${it.title} ${it.author||''} ${it.category||''}`.toLowerCase();
       const matchQ = q ? hay.includes(q) : true;
-      const matchC = cat ? (it.category || '') === cat : true;
+      const matchC = cat ? (it.category || '').trim() === cat : true;
       return matchQ && matchC;
     });
 
@@ -326,11 +328,13 @@ footer a:hover { text-decoration: underline; }
   function render(){
     renderCategories();
     const view = applyFilters(items);
-    el.grid.innerHTML = view.map((it, idx) => cardTemplate(it, idx)).join('') || '';
+    el.grid.innerHTML = view.map(cardTemplate).join('') || '';
     el.grid.querySelectorAll('.card .actions button').forEach(btn => {
       btn.onclick = (e) => {
         const card = e.currentTarget.closest('.card');
-        const index = Number(card.dataset.idx);
+        // The view is sorted and filtered, so look the artwork up by id, not by position.
+        const index = items.findIndex(it => it.id === card.dataset.id);
+        if(index < 0) return;
         const action = e.currentTarget.dataset.action;
         if(action === 'delete'){
           items.splice(index,1); save(); render();
